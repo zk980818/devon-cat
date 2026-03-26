@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Pet": {
+      "title": "Pet",
+      "description": "Represents a pet in the care archive.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the pet." },
+        "name": { "type": "string", "description": "The name of the pet." },
+        "breed": { "type": "string", "description": "The breed of the pet." },
+        "birthDate": { "type": "string", "format": "date", "description": "The birth date of the pet." },
+        "arrivalDate": { "type": "string", "format": "date", "description": "The date the pet arrived home." },
+        "weight": { "type": "number", "description": "The current weight of the pet in kg." },
+        "neutered": { "type": "boolean", "description": "Whether the pet is neutered." },
+        "photoUrl": { "type": "string", "description": "URL to the pet's photo." },
+        "avatar": { "type": "string", "description": "URL to the pet's avatar." },
+        "age": { "type": "string", "description": "The age of the pet (e.g., '1岁2个月')." },
+        "gender": { "type": "string", "enum": ["male", "female"], "description": "The gender of the pet." },
+        "ownerUid": { "type": "string", "description": "The UID of the owner." }
+      },
+      "required": ["id", "name", "breed", "ownerUid"]
+    },
+    "CareLog": {
+      "title": "CareLog",
+      "description": "Represents a care log entry for a pet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the log entry." },
+        "petId": { "type": "string", "description": "The ID of the pet this log belongs to." },
+        "type": { "type": "string", "enum": ["feeding", "medical", "mood", "sop"], "description": "The type of care log." },
+        "date": { "type": "string", "format": "date-time", "description": "The date and time of the log entry." },
+        "title": { "type": "string", "description": "The title of the log entry." },
+        "value": { "type": "string", "description": "Optional value associated with the log (e.g., weight, food amount)." },
+        "unit": { "type": "string", "description": "Optional unit for the value." },
+        "notes": { "type": "string", "description": "Optional notes for the log entry." },
+        "photoUrl": { "type": "string", "description": "Optional photo URL." },
+        "completed": { "type": "boolean", "description": "Whether the task is completed." },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"], "description": "The priority of the task." },
+        "ownerUid": { "type": "string", "description": "The UID of the owner." }
+      },
+      "required": ["id", "petId", "type", "date", "title", "ownerUid"]
+    },
+    "Toy": {
+      "title": "Toy",
+      "description": "Represents a toy in the pet's library.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the toy." },
+        "petId": { "type": "string", "description": "The ID of the pet this toy belongs to." },
+        "name": { "type": "string", "description": "The name of the toy." },
+        "type": { "type": "string", "description": "The type of toy." },
+        "preference": { "type": "string", "enum": ["love", "neutral", "dislike"], "description": "The pet's preference for the toy." },
+        "photoUrl": { "type": "string", "description": "Optional photo URL." },
+        "rating": { "type": "number", "description": "The rating of the toy." },
+        "risk": { "type": "string", "enum": ["low", "medium", "high"], "description": "The risk level of the toy." },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Tags associated with the toy." },
+        "ownerUid": { "type": "string", "description": "The UID of the owner." }
+      },
+      "required": ["id", "petId", "name", "preference", "ownerUid"]
+    }
+  },
+  "firestore": {
+    "/pets/{petId}": {
+      "schema": "Pet",
+      "description": "Collection of pets."
+    },
+    "/careLogs/{logId}": {
+      "schema": "CareLog",
+      "description": "Collection of care logs."
+    },
+    "/toys/{toyId}": {
+      "schema": "Toy",
+      "description": "Collection of toys."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Devon Care",
+  "description": "Professional lifecycle care for your Devon Rex cat with editorial design and SOP tracking.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #fdf9f3;
+  --color-surface: #fdf9f3;
+  --color-surface-container-low: #f7f3ed;
+  --color-surface-container-high: #ebe8e2;
+  --color-surface-container-highest: #e6e2dc;
+  --color-primary: #775a00;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #ffe5b1;
+  --color-on-primary-container: #836300;
+  --color-secondary: #00696e;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #95eef4;
+  --color-on-secondary-container: #006e73;
+  --color-tertiary: #964824;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffe2d7;
+  --color-on-tertiary-container: #a1512c;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-outline: #7d766d;
+  --color-outline-variant: #cec5bb;
+  --color-on-surface: #1c1c18;
+  --color-on-surface-variant: #4c463e;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body;
+    min-height: 100dvh;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
